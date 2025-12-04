@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Attendance — Professional UI</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-1: #071229;
+      --bg-2: #0b1630;
+      --card: #0f1724;
+      --muted: #98a0aa;
+      --text: #e8eef6;
+      --accent: #2f80ed;
+      --accent-2: #7b61ff;
+      --input-bg: #ffffff;
+      --input-text: #0b1220;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: linear-gradient(120deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: var(--text);
+      padding-bottom: 36px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+
+    .header-inner { display: flex; align-items: center; justify-content: center; gap: 12px; }
+
+    .brand { display:flex; gap:12px; align-items:center; }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 6px 18px rgba(11,18,32,0.6);
+      font-size: 16px;
+    }
+
+    .brand-title { font-weight: 700; font-size: 16px; }
+
+    .landing {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height: 420px;
+      padding-top: 12px;
+    }
+
+    .hero {
+      width: 100%;
+      display: flex;
+      gap: 24px;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.02);
+      align-items: flex-start;
+      overflow: hidden;
+    }
+
+    .hero-left { flex: 1; display:flex; flex-direction: column; gap: 14px; }
+
+    .hero-head { display:flex; align-items:center; gap: 12px; }
+
+    .hero-head h1 { margin: 0; font-size: 22px; }
+
+    .hero-sub-welcome { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+    .choices { display:flex; gap: 16px; margin-top: 9px; }
+
+    .choice {
+      flex:1;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.02);
+      display:flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor: pointer;
+      min-height: 110px;
+    }
+
+    .choice:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(2,6,23,0.6);
+      border-color: rgba(127,90,255,0.14);
+    }
+
+    .meta { color: var(--muted); font-size: 13px; }
+
+    .enter {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      border: 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(2,6,23,0.45);
+    }
+
+    .hero-art {
+      width: 220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    .panels { display: none; margin-top: 22px; }
+
+    .topbar { display:flex; justify-content: space-between; align-items:center; margin-bottom: 12px; }
+
+    .breadcrumb { color: var(--muted); font-size: 13px; }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.02);
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+    .card {
+      width: 100%;
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.005));
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.02);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 6px;
+      width: 72px;
+      border-bottom-right-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .decor-row { display:flex; gap:12px; align-items:center; margin-bottom: 12px; }
+
+    .decor-row h2 { margin: 0; font-size: 18px; }
+
+    .module-cards { display:flex; gap: 14px; margin-top: 12px; }
+
+    .module-card {
+      flex: 1;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.02);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(2,6,23,0.45);
+    }
+
+    label { display:block; margin-bottom: 6px; font-size: 13px; color: var(--text); }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--input-text);
+      border: 1px solid rgba(12,14,18,0.08);
+      outline: none;
+    }
+
+    select option { background: var(--input-bg); color: var(--input-text); }
+
+    .form-row { display:flex; gap: 10px; }
+
+    .actions { display:flex; gap: 10px; margin-top: 12px; }
+
+    .btn {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.02);
+      color: var(--muted);
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      border: 1px solid rgba(255,255,255,0.02);
+      max-height: 420px;
+      overflow: auto;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .panel-pic {
+      width: 120px;
+      height: 84px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.02);
+      background: linear-gradient(135deg, rgba(47,128,237,0.12), rgba(123,97,255,0.08));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; padding: 20px; }
+      .choices { flex-direction: column; }
+      .module-cards { flex-direction: column; }
+      .form-row { flex-direction: column; }
+      .hero-art { width: 100%; }
+    }
+
+    /* result table styles (kept from prior) */
+    .result table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+      table-layout: fixed;
+    }
+
+    .result table thead {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .result table thead th {
+      color: #ffffff;
+      font-weight: 600;
+      padding: 10px;
+      text-align: center !important;
+      font-size: 13px;
+      vertical-align: middle;
+      text-transform: capitalize;
+    }
+
+    .result table tbody td {
+      padding: 10px;
+      text-align: center !important;
+      color: var(--input-text);
+      font-size: 14px;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    .result table tbody tr:nth-child(odd) {
+      background: rgba(255,255,255,0.01);
+    }
+
+    .result table tbody tr:nth-child(even) {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .result table tbody tr:hover { background: rgba(255,255,255,0.03); }
+
+    /* get/take high contrast retained */
+    #takeResult table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      table-layout: fixed;
+      box-shadow: 0 8px 20px rgba(2,6,23,0.35);
+    }
+
+    #takeResult thead th {
+      background: linear-gradient(90deg, #0f62fe 0%, #7b61ff 100%);
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    #takeResult thead th:last-child { border-right: none; }
+
+    #takeResult tbody td {
+      background: #ffffff;
+      color: var(--input-text);
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    #takeResult tbody tr:nth-child(odd) td { background: #fbfdff; }
+
+    #takeResult tbody tr:hover td { background: #f1f7ff; }
+
+    #takeResult tbody tr:last-child td { border-bottom: none; }
+
+    #takeResult tbody td { word-break: break-word; }
+
+    #getResult table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      table-layout: fixed;
+      box-shadow: 0 8px 20px rgba(2,6,23,0.35);
+    }
+
+    #getResult thead th {
+      background: linear-gradient(90deg, #0b5fd6 0%, #6b49d9 100%);
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    #getResult thead th:last-child { border-right: none; }
+
+    #getResult tbody td {
+      background: #ffffff;
+      color: var(--input-text);
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: middle;
+      word-break: break-word;
+    }
+
+    #getResult tbody tr:nth-child(odd) td { background: #fbfdff; }
+    #getResult tbody tr:hover td { background: #f1f7ff; }
+    #getResult tbody tr:last-child td { border-bottom: none; }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">SA</div>
+        <div class="brand-title">Smart Attendance</div>
+      </div>
+    </div>
+  </header>  
+
+  <main class="container">
+    <!-- HERO / Landing -->
+    <section class="landing" aria-label="Landing">
+      <div class="hero" role="region" aria-label="Choose a module">
+        <div class="hero-left">
+          <div class="hero-head">
+            <div class="brand-mark" style="width:48px;height:48px">SA</div>
+
+
+
+            <div>
+              <h1>Smart Attendance</h1>
+              <div class="hero-sub-welcome">
+                Welcome — Choose Student or Admin module to continue.
+              </div>
+            </div>
+          </div>
+
+          <div class="choices" role="list">
+            <!-- Student -->
+            <div
+              class="choice"
+              id="selectStudent"
+              role="listitem"
+              tabindex="0"
+              aria-label="Student module"
+            >
+              <div style="display:flex;align-items:center;gap:12px">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="1" y="3" width="22" height="14" rx="2" fill="rgba(47,128,237,0.10)"></rect>
+                  <circle cx="12" cy="9" r="2.2" fill="#fff"></circle>
+                  <path d="M5 17a7 7 0 0114 0H5z" fill="#cfe9ff" opacity="0.6"></path>
+                </svg>
+
+                <div>
+                  <h3 style="margin:0">Student</h3>
+                  <div class="meta muted"></div>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:flex-start;margin-top:12px">
+                <button class="enter" type="button" aria-label="Enter Student">Enter</button>
+              </div>
+            </div>
+
+            <!-- Admin -->
+            <div
+              class="choice"
+              id="selectAdmin"
+              role="listitem"
+              tabindex="0"
+              aria-label="Admin module"
+            >
+              <div style="display:flex;align-items:center;gap:12px">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="1" y="3" width="22" height="14" rx="2" fill="rgba(123,97,255,0.10)"></rect>
+                  <path d="M8 14v2a2 2 0 002 2h4a2 2 0 002-2v-2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="12" cy="8" r="2.2" fill="#fff"></circle>
+                </svg>
+
+                <div>
+                  <h3 style="margin:0">Admin</h3>
+                  <div class="meta muted"></div>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:flex-start;margin-top:12px">
+                <button class="enter" type="button" aria-label="Enter Admin">Enter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- decorative art -->
+        <div class="hero-art" aria-hidden="true">
+          <svg width="160" height="120" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" style="border-radius:8px;">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2f80ed" stop-opacity="0.12"/>
+                <stop offset="1" stop-color="#7b61ff" stop-opacity="0.08"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="160" height="120" rx="10" fill="url(#g1)"></rect>
+
+            <g transform="translate(12,14)" opacity="0.9">
+              <rect x="0" y="0" width="96" height="12" rx="6" fill="#fff" opacity="0.05"></rect>
+              <rect x="0" y="30" width="68" height="10" rx="5" fill="#fff" opacity="0.04"></rect>
+              <rect x="0" y="52" width="88" height="10" rx="5" fill="#fff" opacity="0.04"></rect>
+              <circle cx="120" cy="84" r="18" fill="#fff" opacity="0.04"></circle>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANELS -->
+    <section class="panels" id="panels">
+      <div class="topbar" role="toolbar">
+        <div class="breadcrumb" id="breadcrumb">Home</div>
+        <div>
+          <button class="btn-back" id="btnBack" type="button">Back to modules</button>
+        </div>
+      </div>
+
+      <div class="card" id="content" role="main" aria-live="polite">
+        <div class="decor-row">
+          <div class="panel-pic" aria-hidden="true">
+            <svg width="68" height="48" viewBox="0 0 68 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="68" height="48" rx="6" fill="rgba(255,255,255,0.02)"/>
+              <circle cx="44" cy="24" r="10" fill="rgba(255,255,255,0.03)" />
+              <rect x="8" y="30" width="28" height="6" rx="3" fill="rgba(255,255,255,0.02)"/>
+            </svg>
+          </div>
+
+          <div>
+            <h2 style="margin:0"></h2>
+            <div class="muted"></div>
+          </div>
+        </div>
+
+        <!-- STUDENT -->
+        <div id="panelStudent" style="display:none;">
+          <div class="decor-row" style="margin-top:6px">
+            <svg width="64" height="48" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="28" rx="6" fill="rgba(47,128,237,0.10)"></rect>
+              <circle cx="48" cy="38" r="8" fill="rgba(123,97,255,0.06)"></circle>
+            </svg>
+
+            <div>
+              <h2 style="margin:0">Student</h2>
+              <div class="muted">Choose an action below.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:8px">
+            <button id="btnViewOnly" class="btn ghost" type="button"> </button>
+            <button id="btnOpenTake" class="btn" type="button">Take Attendance</button>
+          </div>
+
+          <!-- View -->
+          <div id="viewPanel" style="display:none;margin-top:12px">
+            <strong>View Attendance (local)</strong>
+            <p class="muted" style="margin-top:6px">Preview only — no network requests.</p>
+
+            <div style="margin-top:10px">
+              <label for="view_subject">Subject</label>
+              <input id="view_subject" type="text" placeholder="e.g. Soft Computing">
+            </div>
+
+            <div style="margin-top:10px">
+              <label for="view_note">Notes</label>
+              <input id="view_note" type="text" placeholder="e.g. Demo only">
+            </div>
+
+            <div class="actions">
+              <button id="btnViewShow" class="btn ghost" type="button">Show (local)</button>
+            </div>
+
+            <div id="viewResult" class="result">This is a local viewer — no network requests will be made.</div>
+          </div>
+
+          <!-- Take Attendance: Branch above Specialization -->
+          <div id="takePanel" style="display:none;margin-top:12px">
+            <form id="takeForm" style="margin-top:6px">
+              <!-- Branch select (now above specialization) -->
+              <label for="stu_branch_select">Branch</label>
+              <select id="stu_branch_select" required>
+                <option value="">-- Select Branch --</option>
+                <option value="CSE">CSE</option>
+              </select>
+
+              <!-- Specialization populated according to branch -->
+              <label for="stu_spec_select" style="margin-top:10px">Specialization</label>
+              <select id="stu_spec_select" required>
+                <option value="">-- Select Specialization --</option>
+                <!-- will be populated when branch changes -->
+              </select>
+
+              <!-- Subject depends on specialization -->
+              <label for="stu_subject_select" style="margin-top:10px">Subject</label>
+              <select id="stu_subject_select" name="subject" required>
+                <option value="">-- Select Subject --</option>
+              </select>
+
+              <div class="actions" style="margin-top:12px">
+                <button id="btnTake" class="btn" type="submit">Take Attendance</button>
+              </div>
+            </form>
+
+            <div id="takeResult" class="result">No action yet.</div>
+          </div>
+        </div>
+
+        <!-- ADMIN -->
+        <div id="panelAdmin" style="display:none; margin-top:6px">
+          <div class="decor-row">
+            <svg width="64" height="48" viewBox="0 0 64 48" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="28" rx="6" fill="rgba(123,97,255,0.08)"></rect>
+              <circle cx="16" cy="34" r="8" fill="rgba(47,128,237,0.06)"></circle>
+            </svg>
+
+            <div>
+              <h2 style="margin:0">Admin</h2>
+            </div>
+          </div>
+
+          <div class="module-cards">
+            <div class="module-card" id="cardRegister">
+              <h4 style="margin:0 0 8px 0">Register Student</h4>
+              <div class="muted" style="margin-bottom:10px">Add new student details.</div>
+              <div><button class="btn" id="openRegister" type="button">Register</button></div>
+            </div>
+
+            <div class="module-card" id="cardGet">
+              <h4 style="margin:0 0 8px 0">Get Attendance</h4>
+              <div class="muted" style="margin-bottom:10px">Query attendance records.</div>
+              <div><button class="btn" id="openGet" type="button">Get Attendance</button></div>
+            </div>
+          </div>
+
+          <!-- Register form (branch list expanded) -->
+          <div id="registerSection" style="display:none;margin-top:12px">
+            <strong>Register a student</strong>
+
+            <form id="regForm" style="margin-top:8px">
+              <label for="reg_no">Registration Number</label>
+              <input id="reg_no" name="reg_no" type="text" placeholder="e.g. 2025001" required>
+
+              <label for="name" style="margin-top:10px">Name</label>
+              <input id="name" name="name" type="text" placeholder="Full name" required>
+
+              <div class="form-row" style="margin-top:10px">
+                <div style="flex:1">
+                  <label for="branch">Branch</label>
+                  <select id="branch" name="branch" required>
+                    <option value="">-- Select Branch --</option>
+                    <option value="CSE">CSE</option>
+                  </select>
+                </div>
+
+                <div style="flex:1">
+                  <label for="spec">Specialization</label>
+                  <select id="spec" name="specialization" required>
+                    <option value="">-- Select Specialization --</option>
+                    <!-- populated when branch === CSE in script (unchanged behavior) -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button id="btnReg" class="btn" type="submit">Register</button>
+              </div>
+            </form>
+
+            <div id="regResult" class="result">No registration yet.</div>
+          </div>
+
+          <!-- Get attendance (updated: includes branch) -->
+          <div id="getSection" style="display:none;margin-top:12px">
+            <strong>Get attendance</strong>
+
+            <form id="getForm" style="margin-top:8px">
+              <!-- Branch select added -->
+              <label for="ga_branch_select">Branch</label>
+              <select id="ga_branch_select" required>
+                <option value="">-- Select Branch --</option>
+                <option value="CSE">CSE</option>
+              </select>
+
+              <!-- Specialization will be populated based on branch -->
+              <label for="ga_spec_select" style="margin-top:10px">Specialization</label>
+              <select id="ga_spec_select" required>
+                <option value="">-- Select Specialization --</option>
+                <!-- populated when branch changes -->
+              </select>
+
+              <label for="ga_subject_select" style="margin-top:10px">Subject</label>
+              <select id="ga_subject_select" name="subject" required>
+                <option value="">-- Select Subject --</option>
+              </select>
+
+              <div class="form-row" style="margin-top:10px">
+                <div>
+                  <label for="from_date">From</label>
+                  <input id="from_date" name="from_date" type="date">
+                </div>
+                <div>
+                  <label for="to_date">To</label>
+                  <input id="to_date" name="to_date" type="date">
+                </div>
+              </div>
+
+              <div class="actions">
+                <button id="btnGet" class="btn" type="submit">Get Attendance</button>
+              </div>
+            </form>
+
+            <div id="getResult" class="result">No query yet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ---------------------------
+       Data: Subjects & Branches
+       --------------------------- */
+    const SUBJECTS = {
+      "AI & DS": [
+        'Artificial Intelligence',
+        'Soft Computing Techniques',
+        'Data Science Concepts and methodologies',
+        'Mathematical Foundation of Data Science'
+      ],
+      "CSE": [
+        'Advance Computer Architecture',
+        'Digital Image Processing',
+        'Artificial Intelligence',
+        'Soft Computing Techniques'
+      ],
+      "IS": [
+        'Cryptography',
+        'Soft Computing Techniques',
+        'Data Science Concepts and methodologies',
+        'Cyber security'
+      ]
+    };
+
+    const BRANCH_SPECS = {
+      CSE: [
+        { v: 'AI & DS', t: 'AI & DS' },
+        { v: 'CSE', t: 'CSE' },
+        { v: 'IS', t: 'Information Security' }
+      ]
+    };
+
+    /* ---------------------------
+       Element references
+       --------------------------- */
+    const selectStudent = document.getElementById('selectStudent');
+    const selectAdmin   = document.getElementById('selectAdmin');
+    const panels        = document.getElementById('panels');
+    const breadcrumb    = document.getElementById('breadcrumb');
+    const btnBack       = document.getElementById('btnBack');
+
+    const panelStudent  = document.getElementById('panelStudent');
+    const panelAdmin    = document.getElementById('panelAdmin');
+
+    const btnViewOnly   = document.getElementById('btnViewOnly');
+    const btnOpenTake   = document.getElementById('btnOpenTake');
+    const viewPanel     = document.getElementById('viewPanel');
+    const takePanel     = document.getElementById('takePanel');
+
+    const stuBranch = document.getElementById('stu_branch_select');
+    const stuSpec   = document.getElementById('stu_spec_select');
+    const stuSub    = document.getElementById('stu_subject_select');
+
+    const gaBranch = document.getElementById('ga_branch_select');   // new: branch for Get Attendance
+    const gaSpec   = document.getElementById('ga_spec_select');
+    const gaSub    = document.getElementById('ga_subject_select');
+
+    const branchSelect = document.getElementById('branch'); // admin register branch
+    const specSelect   = document.getElementById('spec');   // admin register spec
+
+    /* ---------------------------
+       Helpers
+       --------------------------- */
+    function setResult(id, msg, isError = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      el.style.color = isError ? 'var(--danger)' : 'inherit';
+
+      // If msg is an object with records -> render table
+      if (typeof msg === 'object' && msg.records && Array.isArray(msg.records)) {
+        const records = msg.records;
+        if (records.length === 0) {
+          el.innerHTML = `
+            <div style="padding:10px; background:#fff3cd; border-left:4px solid #ffc107;">
+              <strong>No records found.</strong>
+            </div>`;
+          return;
+        }
+
+        const keys = Object.keys(records[0]);
+
+        // build table header
+        const thead = `
+          <thead>
+            <tr>${keys.map(k => `<th>${k}</th>`).join('')}</tr>
+          </thead>`;
+
+        // build table body
+        const tbody = `
+          <tbody>
+            ${records.map(row => {
+              return `<tr>${keys.map(k => `<td>${row[k]}</td>`).join('')}</tr>`;
+            }).join('')}
+          </tbody>`;
+
+        el.innerHTML = `<table>${thead}${tbody}</table>`;
+        return;
+      }
+
+      // If msg is an object with `message`
+      if (typeof msg === 'object' && msg.message) {
+        el.innerHTML = `
+          <div style="padding:10px; background:#111; border-left:4px solid var(--accent);">
+            <strong>${msg.message}</strong>
+            <br>${msg.subject ? `Subject: ${msg.subject}` : ''}
+          </div>`;
+        return;
+      }
+
+      // If msg is raw HTML table string
+      if (typeof msg === 'string' && msg.trim().startsWith('<table')) {
+        el.innerHTML = msg;
+        return;
+      }
+
+      // Fallback: stringify
+      el.textContent = typeof msg === 'object' ? JSON.stringify(msg, null, 2) : msg;
+    }
+
+    async function safeFetch(url, payload, resultId) {
+      const btns = document.querySelectorAll('button');
+
+      try {
+        btns.forEach(b => b.disabled = true);
+        setResult(resultId, 'Waiting for server...');
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const ct = res.headers.get('content-type') || '';
+        const body = ct.includes('application/json') ? await res.json() : await res.text();
+
+        if (!res.ok) {
+          setResult(resultId, body || `HTTP ${res.status}`, true);
+        } else {
+          setResult(resultId, body);
+        }
+      } catch (err) {
+        setResult(resultId, 'Network/error: ' + err.message, true);
+      } finally {
+        btns.forEach(b => b.disabled = false);
+      }
+    }
+
+    /* ---------------------------
+       UI: landing / modules
+       --------------------------- */
+    function showLanding() {
+      document.querySelector('.landing').style.display = 'flex';
+      panels.style.display = 'none';
+      breadcrumb.textContent = 'Home';
+    }
+
+    function openModule(mod) {
+      document.querySelector('.landing').style.display = 'none';
+      panels.style.display = 'block';
+      panelStudent.style.display = mod === 'student' ? 'block' : 'none';
+      panelAdmin.style.display   = mod === 'admin' ? 'block' : 'none';
+      breadcrumb.textContent     = mod === 'student' ? 'Student' : 'Admin';
+    }
+
+    // wiring landing buttons
+    selectStudent.addEventListener('click', () => openModule('student'));
+    selectAdmin.addEventListener('click', () => openModule('admin'));
+
+    document.querySelectorAll('.enter').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const p = e.target.closest('.choice');
+        if (p && p.id === 'selectStudent') openModule('student');
+        if (p && p.id === 'selectAdmin') openModule('admin');
+      });
+    });
+
+    btnBack.addEventListener('click', showLanding);
+
+    /* ---------------------------
+       STUDENT: view/take handlers
+       --------------------------- */
+    btnViewOnly.addEventListener('click', () => {
+      viewPanel.style.display = 'block';
+      takePanel.style.display = 'none';
+      setResult('viewResult', 'This view is local only (no API calls).');
+    });
+
+    btnOpenTake.addEventListener('click', () => {
+      viewPanel.style.display = 'none';
+      takePanel.style.display = 'block';
+    });
+
+    document.getElementById('btnViewShow').addEventListener('click', () => {
+      const s = document.getElementById('view_subject').value || '(no subject)';
+      const n = document.getElementById('view_note').value || '';
+      setResult('viewResult', `Local view\nSubject: ${s}\nNote: ${n}`);
+    });
+
+    /* ---------------------------
+       Populate specializations & subjects
+       --------------------------- */
+    function populateSpecializationsForBranch(branchValue, targetSpecSelect) {
+      targetSpecSelect.innerHTML = '<option value="">-- Select Specialization --</option>';
+      if (!branchValue || !BRANCH_SPECS[branchValue]) return;
+      BRANCH_SPECS[branchValue].forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.v;
+        opt.textContent = s.t;
+        targetSpecSelect.appendChild(opt);
+      });
+    }
+
+    stuBranch.addEventListener('change', () => {
+      populateSpecializationsForBranch(stuBranch.value, stuSpec);
+      // clear subject list until a specialization is chosen
+      stuSub.innerHTML = '<option value="">-- Select Subject --</option>';
+    });
+
+    stuSpec.addEventListener('change', () => {
+      const specVal = stuSpec.value;
+      if (SUBJECTS[specVal]) {
+        populateSubjectsFor(stuSub, specVal);
+      } else {
+        populateSubjectsFor(stuSub, 'GEN');
+      }
+    });
+
+    function populateSubjectsFor(selectElement, specValue) {
+      selectElement.innerHTML = '<option value="">-- Select Subject --</option>';
+      if (!specValue || !SUBJECTS[specValue]) return;
+      SUBJECTS[specValue].forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        selectElement.appendChild(opt);
+      });
+    }
+
+    /* ---------------------------
+       ADMIN: ga branch -> spec -> subjects
+       --------------------------- */
+    // When branch changes in Get Attendance, populate specialization and clear subject
+    gaBranch.addEventListener('change', () => {
+      populateSpecializationsForBranch(gaBranch.value, gaSpec);
+      gaSub.innerHTML = '<option value="">-- Select Subject --</option>';
+    });
+
+    // When specialization changes in Get Attendance, populate subject select
+    gaSpec.addEventListener('change', () => {
+      const specVal = gaSpec.value;
+      if (SUBJECTS[specVal]) {
+        populateSubjectsFor(gaSub, specVal);
+      } else {
+        populateSubjectsFor(gaSub, 'GEN');
+      }
+    });
+
+    /* ---------------------------
+       Submit: take attendance (student)
+       --------------------------- */
+    document.getElementById('takeForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const subject = document.getElementById('stu_subject_select').value;
+      if (!subject) {
+        setResult('takeResult', 'Select subject', true);
+        return;
+      }
+
+      // include branch and specialization in payload for backend if needed
+      const payload = {
+        branch: stuBranch.value || null,
+        specialization: stuSpec.value || null,
+        subject
+      };
+
+      await safeFetch('/take_attendance', payload, 'takeResult');
+    });
+
+    /* ---------------------------
+       ADMIN: open register / get
+       --------------------------- */
+    document.getElementById('openRegister').addEventListener('click', () => {
+      document.getElementById('registerSection').style.display = 'block';
+      document.getElementById('getSection').style.display = 'none';
+      document.getElementById('cardRegister').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('openGet').addEventListener('click', () => {
+      document.getElementById('getSection').style.display = 'block';
+      document.getElementById('registerSection').style.display = 'none';
+      document.getElementById('cardGet').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ---------------------------
+       ADMIN: register submit
+       --------------------------- */
+    document.getElementById('regForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const payload = {
+        reg_no: document.getElementById('reg_no').value.trim(),
+        name:   document.getElementById('name').value.trim(),
+        branch: (document.getElementById('branch').value || '').trim(),
+        specialization: (document.getElementById('spec').value || '').trim()
+      };
+
+      if (!payload.reg_no || !payload.name) {
+        setResult('regResult', 'Reg no and name required', true);
+        return;
+      }
+
+      await safeFetch('/register', payload, 'regResult');
+    });
+
+    /* ---------------------------
+       ADMIN: get attendance submit (updated to include branch & spec)
+       --------------------------- */
+    document.getElementById('getForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const branch = (gaBranch.value || '').trim();
+      const specialization = (gaSpec.value || '').trim();
+      const subject = (gaSub.value || '').trim();
+      const from_date = document.getElementById('from_date').value || null;
+      const to_date = document.getElementById('to_date').value || null;
+
+      if (!branch) { setResult('getResult', 'Select branch', true); return; }
+      if (!specialization) { setResult('getResult', 'Select specialization', true); return; }
+      if (!subject) { setResult('getResult', 'Select subject', true); return; }
+
+      const payload = {
+        branch,
+        specialization,
+        subject,
+        from_date,
+        to_date
+      };
+
+      await safeFetch('/get_attendance', payload, 'getResult');
+    });
+
+    /* ---------------------------
+       ADMIN: register branch -> spec (register form)
+       --------------------------- */
+    branchSelect.addEventListener('change', () => {
+      specSelect.innerHTML = '<option value="">-- Select Specialization --</option>';
+
+      if (branchSelect.value === 'CSE') {
+        const opts = [
+          { v: 'AI & DS', t: 'AI & DS' },
+          { v: 'CSE', t: 'CSE' },
+          { v: 'IS', t: 'Information Security' }
+        ];
+        opts.forEach(o => {
+          const el = document.createElement('option');
+          el.value = o.v;
+          el.textContent = o.t;
+          specSelect.appendChild(el);
+        });
+      } else {
+        // for other branches, insert sensible defaults (you can expand these later)
+        const defaults = [{ v: 'GEN', t: 'General' }];
+        defaults.forEach(o => {
+          const el = document.createElement('option');
+          el.value = o.v;
+          el.textContent = o.t;
+          specSelect.appendChild(el);
+        });
+      }
+    });
+
+    /* ---------------------------
+       Initialization
+       --------------------------- */
+    // ensure selects empty initially
+    populateSubjectsFor(stuSub, null);
+    populateSubjectsFor(gaSub, null);
+
+    // show landing by default
+    showLanding();
+
+  </script>
+</body>
+</html>
